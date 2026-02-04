@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Mrityunjay Chaursiya</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Particle.js container -->
+    <div id="particles-js"></div>
+
+    <div class="auth-container">
+        <div class="auth-form">
+            <div class="auth-showcase">
+                <img src="images/profile.jpg" alt="Mrityunjay Chaursiya">
+                <h3>Welcome to My Portfolio</h3>
+                <p>
+                    "The best way to predict the future is to create it."
+                </p>
+                <p style="margin-top: 1rem; font-style: normal; color: var(--light-gray);">
+                    Enter your credentials to explore my work, projects, and passion for technology.
+                </p>
+            </div>
+            <div class="form-content">
+                <h2>Login</h2>
+                <form id="login-form">
+                    <div class="form-group">
+                        <input type="email" id="email" name="email" placeholder="Your Email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="password" name="password" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </form>
+                <p class="auth-switch">
+                    Don't have an account? <a href="signup.html">Sign Up</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Libraries -->
+    <!-- particles.js for background animation -->
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <!-- Auth Script -->
+    <script src="js/auth.js"></script>
+    <!-- Main Script for particles -->
+    <script src="js/script.js"></script>
+
+</body>
+</html>

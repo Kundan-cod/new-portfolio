@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>JalSuraksha — AI-Powered Smart Dashboard for Rural Water Management | Mrityunjay Chaursiya</title>
+  <meta name="description" content="JalSuraksha — an AI-powered dashboard prototype for rural water management: real-time leak detection, pump control, water quality monitoring, AI reports and automated dispatch." />
+  <meta name="keywords" content="JalSuraksha, water management, AI dashboard, leak detection, Next.js, React, Genkit, Firebase, rural tech" />
+  <!-- Open Graph (social share) -->
+  <meta property="og:title" content="JalSuraksha — AI-Powered Smart Dashboard for Rural Water Management" />
+  <meta property="og:description" content="An intelligent dashboard prototype that brings real-time monitoring, AI leak detection, and automated dispatch to rural water systems." />
+  <meta property="og:type" content="article" />
+  <meta property="og:image" content="https://your-domain.com/images/blog.png" />
+  <meta property="og:site_name" content="Mrityunjay Chaursiya | Portfolio" />
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0f1720;          /* background dark */
+      --card:#0b1220;
+      --muted:#94a3b8;
+      --accent:#c59d3b;      /* gold accent */
+      --glass: rgba(255,255,255,0.03);
+      --maxw:1100px;
+    }
+
+    /* Global reset + base */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg, #071023 0%, #0c1520 60%);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.6;
+      padding:48px 20px;
+    }
+
+    .container{
+      max-width:var(--maxw);
+      margin:0 auto;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:12px;
+      box-shadow: 0 6px 30px rgba(2,6,23,0.6);
+      overflow:hidden;
+      display:grid;
+      grid-template-columns: 1fr 320px;
+      gap:28px;
+      padding:28px;
+      align-items:start;
+    }
+
+    /* Responsive column collapse */
+    @media (max-width:980px){
+      .container{ grid-template-columns: 1fr; padding:20px; }
+    }
+
+    /* Header / Title area */
+    .post-hero{
+      grid-column: 1 / -1;
+      display:flex;
+      gap:20px;
+      align-items:center;
+    }
+    .title-block{
+      flex:1;
+      min-width:0;
+    }
+    h1{
+      font-family: "Playfair Display", serif;
+      font-size: clamp(26px, 4.6vw, 42px);
+      letter-spacing:-0.6px;
+      margin:0 0 10px 0;
+      color: #ffffff;
+      line-height:1.05;
+      text-wrap:balance;
+      text-shadow: 0 3px 12px rgba(0,0,0,0.6);
+      opacity:0;
+      transform: translateY(6px);
+      animation:fadeUp .7s ease forwards .12s;
+    }
+    .subtitle{
+      color:var(--muted);
+      margin:6px 0 14px 0;
+      font-size:15px;
+    }
+
+    /* CTA buttons */
+    .cta-row{ display:flex; gap:10px; flex-wrap:wrap; margin-top:8px; }
+    .btn{
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      border-radius:8px;
+      padding:10px 14px;
+      font-weight:600;
+      cursor:pointer;
+      text-decoration:none;
+      border:1px solid rgba(255,255,255,0.06);
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      color:#f5f7fb;
+      transition:transform .18s ease, box-shadow .18s ease;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.45);
+      font-size:14px;
+    }
+    .btn:hover{ transform:translateY(-3px); box-shadow: 0 8px 30px rgba(2,6,23,0.6) }
+    .btn.primary{
+      background: linear-gradient(90deg, rgba(197,157,59,0.12), rgba(197,157,59,0.06));
+      border-color: rgba(197,157,59,0.18);
+      color: #ffeecd;
+    }
+
+    /* Featured image */
+    .hero-image{
+      width:320px;
+      height:180px;
+      border-radius:10px;
+      overflow:hidden;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.6);
+      border: 1px solid rgba(255,255,255,0.04);
+      flex-shrink:0;
+      opacity:0;
+      transform: translateY(12px);
+      animation:fadeUp .8s ease forwards .2s;
+    }
+    .hero-image img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      filter: saturate(.9) contrast(.95);
+    }
+
+    /* Article & sidebar */
+    article{
+      background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+      padding:22px;
+      border-radius:10px;
+      border: 1px solid rgba(255,255,255,0.03);
+      box-shadow: 0 6px 24px rgba(2,6,23,0.45);
+    }
+    .meta{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      color:var(--muted);
+      margin-bottom:12px;
+      font-size:14px;
+    }
+    .meta .tag{
+      background:var(--glass);
+      padding:6px 10px;
+      border-radius:8px;
+      color:var(--muted);
+      border:1px solid rgba(255,255,255,0.02);
+      font-weight:600;
+      font-size:13px;
+    }
+
+    article h2{
+      font-family: "Playfair Display", serif;
+      color:#fff;
+      margin-top:6px;
+      margin-bottom:12px;
+      font-size:20px;
+    }
+    article p{ color:#dfeaf7; margin-bottom:14px; font-size:15px; }
+
+    .kpi-grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:10px;
+      margin:14px 0 18px 0;
+    }
+    .kpi{
+      background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+      padding:12px;
+      border-radius:8px;
+      border:1px solid rgba(255,255,255,0.03);
+      font-weight:600;
+      color:#f0f6ff;
+      font-size:14px;
+    }
+
+    .highlight{
+      color:var(--accent);
+      font-weight:700;
+    }
+
+    /* Sidebar */
+    aside{
+      position:relative;
+    }
+    .side-card{
+      position:sticky;
+      top:28px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+      padding:18px;
+      border-radius:10px;
+      border:1px solid rgba(255,255,255,0.03);
+      box-shadow: 0 6px 22px rgba(2,6,23,0.4);
+    }
+    .side-card h3{ margin:0 0 10px 0; color:#fff; font-size:16px; }
+
+    .author-block{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      margin-bottom:18px;
+      padding-bottom:18px;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    .author-img{
+      width:50px;
+      height:50px;
+      border-radius:50%;
+      object-fit:cover;
+      border:2px solid rgba(255,255,255,0.1);
+    }
+    .author-name{
+      font-weight:600;
+      color:#fff;
+      margin:0;
+      font-size:15px;
+    }
+
+    .side-card p{ color:var(--muted); font-size:14px; margin:0 0 10px 0; }
+
+    .tech-list{ display:flex; flex-wrap:wrap; gap:8px; margin-top:10px }
+    .tech{ background:rgba(255,255,255,0.03); padding:8px 10px; border-radius:8px; font-size:13px; color:#eaf2ff; border:1px solid rgba(255,255,255,0.02) }
+
+    /* Reports card */
+    .report-btn{
+      margin-top:12px;
+      display:block;
+      text-decoration:none;
+      text-align:center;
+      padding:10px 12px;
+      border-radius:8px;
+      background:linear-gradient(90deg, rgba(197,157,59,0.12), rgba(197,157,59,0.06));
+      color:#fff;
+      font-weight:700;
+      border:1px solid rgba(197,157,59,0.14);
+    }
+
+    /* Footer */
+    .post-footer{ grid-column:1 / -1; display:flex; justify-content:space-between; gap:12px; align-items:center; margin-top:16px; color:var(--muted); font-size:13px; }
+    .tags{ display:flex; gap:8px; flex-wrap:wrap; align-items:center }
+    .tag-pill{ padding:6px 10px; border-radius:999px; background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.02); color:var(--muted) }
+
+    /* Animations */
+    @keyframes fadeUp{
+      to{ opacity:1; transform: translateY(0); }
+    }
+
+    /* Small utilities */
+    .muted{ color:var(--muted) }
+    .spacer{ height:12px }
+
+    pre.code{
+      background: rgba(0,0,0,0.25);
+      padding:12px;
+      border-radius:8px;
+      overflow:auto;
+      color:#f4f6fb;
+      border:1px solid rgba(255,255,255,0.02);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", monospace;
+      font-size:13px;
+    }
+
+    /* Print friendly adjustments */
+    @media print{
+      body{ background:white; color:black; padding:0; }
+      .container{ box-shadow:none; border:none; max-width:100%; }
+      .hero-image{ display:none }
+      .side-card{ display:none }
+    }
+  </style>
+</head>
+<body>
+  <main class="container" role="main">
+    <!-- Hero -->
+    <header class="post-hero" aria-labelledby="post-title">
+      <div class="title-block">
+        <h1 id="post-title">JalSuraksha: Building an AI-Powered Smart Dashboard for Rural Water Management</h1>
+        <p class="subtitle">An intelligent dashboard prototype that brings real-time monitoring, AI leak detection, and automated dispatch to rural water systems.</p>
+
+        <div class="meta" aria-hidden="false">
+          <div class="tag">Project • Prototype</div>
+          <div class="muted">Published: <strong>2025</strong></div>
+          <div class="muted">Reading: ~6 min</div>
+        </div>
+
+        <div class="cta-row" role="group" aria-label="article actions">
+          <a class="btn primary" href="#read-more" onclick="document.getElementById('article').scrollIntoView({behavior:'smooth'})">Read the Project</a>
+          <button class="btn" id="downloadBtn" title="Download this post as PDF (print)">Download (PDF)</button>
+          <a class="btn" href="https://www.linkedin.com/in/mrityunjay-chaurasiya-488669319" title="Contact for collaboration">Contact</a>
+        </div>
+      </div>
+
+      <figure class="hero-image" aria-hidden="true">
+        <!-- Replace the src with your actual image path:
+             Example (from your upload): /mnt/data/88f1846a-e0d3-43d3-a108-ae0ea9aa0665.png
+             or a public URL when deployed.
+        -->
+        <img src="images/blog.png" alt="JalSuraksha dashboard preview — map, KPIs and leak detection" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&fit=crop&w=1400&q=60'">
+      </figure>
+    </header>
+
+    <!-- Article -->
+    <article id="article" aria-labelledby="post-title">
+      <h2>Introduction: The Invisible Challenge of Water Security</h2>
+      <p>In thousands of villages across the globe, managing a stable and safe water supply is a constant, invisible battle. From silent, underground leaks that waste precious resources to the challenge of ensuring equitable distribution, the lack of real-time data makes proactive management nearly impossible. <strong>JalSuraksha</strong> was born from a simple idea: bring the analytical power of modern smart-city tools to rural water systems so local operators can act quickly and confidently.</p>
+
+      <h2>Key Features</h2>
+      <p>JalSuraksha is more than a data display—it's an interactive ecosystem that turns raw sensor data into decisive action. The prototype demonstrates several important capability pillars:</p>
+
+      <div class="kpi-grid" aria-hidden="true">
+        <div class="kpi">Total Pumps: <span class="highlight">24</span></div>
+        <div class="kpi">Active Pumps: <span class="highlight">18</span></div>
+        <div class="kpi">24h Supply Time: <span class="highlight">20 hrs</span></div>
+        <div class="kpi">Active Alerts: <span class="highlight">3</span></div>
+      </div>
+
+      <h3>Home Dashboard</h3>
+      <p>The dashboard home provides at-a-glance KPIs, trend charts (weekly supply), and health cards that let operators spot anomalies quickly. The visual design emphasizes clarity: color-coded badges, readable charts, and compact card layouts mean decisions can be made at a glance.</p>
+
+      <h3>Pump & Valve Control</h3>
+      <p>Operators can remotely view every pump and valve, toggle their state, and see immediate recalculations of flow rates. This immediate feedback loop reduces uncertainty during maintenance and operational changes.</p>
+
+      <h3>Water Quality Monitoring</h3>
+      <p>To protect public health, JalSuraksha tracks pH, turbidity, chlorine, and TDS. Each measurement is evaluated against predefined safe thresholds; the interface surfaces <em>Safe</em> / <em>Unsafe</em> badges to help non-technical operators interpret results quickly.</p>
+
+      <h3>AI Leak Detection</h3>
+      <p>The leak detection module transforms maintenance from reactive to proactive:</p>
+      <ul>
+        <li><strong>System-Wide Analysis:</strong> AI correlates pressure and flow data from distributed sensors.</li>
+        <li><strong>Pinpoint Accuracy:</strong> When a leak is found, the system highlights the exact location on the map with a blinking red marker and an evidence-based explanation.</li>
+        <li><strong>Automated Dispatch:</strong> The nearest available plumber for that sector is identified and can be notified instantly—reducing response times from hours to minutes.</li>
+      </ul>
+
+      <h3>Distribution Analysis & AI-Powered Billing</h3>
+      <p>Advanced analytics compare demand to supply across sectors, revealing under-served areas. The billing module aggregates revenue, flags unpaid dues, and uses AI to suggest remedial actions for financial sustainability.</p>
+
+      <h2>Under the Hood: Tech Stack</h2>
+      <p><strong>Frontend:</strong> Next.js & React • <strong>UI:</strong> ShadCN UI & Tailwind CSS • <strong>Real-time:</strong> React Hooks • <strong>Generative AI:</strong> Google Genkit • <strong>Data & Auth (simulated):</strong> Firebase (Firestore & Auth)</p>
+
+      <h2>The Intelligence: Prompt-Driven AI</h2>
+      <p>Rather than fixed rules, JalSuraksha uses structured prompts to a generative model so the AI can analyze noisy sensor arrays and return both a verdict and a human-readable evidence string that explains why the conclusion was reached.</p>
+
+      <pre class="code"><code>IF a pipe's pressure drops sharply (&lt; 40 PSI)
+AND other sectors remain stable
+AND tank level steady
+THEN leak_location = that pipe
+-- evidence: "Pipe C pressure dropped to 30 PSI while others were stable."</code></pre>
+
+      <h2>Why It Matters</h2>
+      <p>JalSuraksha proves that powerful analytical tools can be scaled down and simplified for rural contexts. By combining real-time IoT with generative AI and a carefully designed UI, the platform empowers villages to conserve water, speed repairs, and protect water quality.</p>
+
+      <h2>Conclusion</h2>
+      <p>JalSuraksha is a proof-of-concept showing that smart infrastructure doesn't need to be exclusive to urban areas. With the right tools, rural operators can monitor, detect, and dispatch faster—ensuring water security for communities that need it most.</p>
+
+      <p><em>Every drop counts — JalSuraksha ensures none go unseen.</em></p>
+
+      <div class="spacer"></div>
+      <p class="muted">Want this project as a case study on your site? I can provide screenshots, a demo video, and the prompt specs used for the Genkit integration.</p>
+    </article>
+
+    <!-- Sidebar -->
+    <aside>
+      <div class="side-card" role="complementary" aria-label="project details">
+        <div class="author-block">
+          <img src="images/profile.jpg" alt="Mrityunjay Chaursiya" class="author-img">
+          <div>
+            <p class="author-name">Mrityunjay Chaursiya</p>
+            <p class="muted" style="font-size:13px; margin:0;">Project Author</p>
+          </div>
+        </div>
+
+        <h3>Project Snapshot</h3>
+        <p><strong>JalSuraksha</strong> — AI dashboard prototype for rural water management. Focus: leak detection, pump control, water quality, distribution analytics, and billing.</p>
+
+        <div style="height:10px"></div>
+
+        <h3>Tech Stack</h3>
+        <div class="tech-list" aria-hidden="true">
+          <div class="tech">Next.js</div>
+          <div class="tech">React</div>
+          <div class="tech">Tailwind / ShadCN UI</div>
+          <div class="tech">Google Genkit</div>
+          <div class="tech">Firebase</div>
+        </div>
+
+        <div style="height:12px"></div>
+
+        <a class="report-btn" href="#" onclick="alert('Generate PDF report: This is a prototype demo action.')">Generate AI Report (demo)</a>
+
+        <div style="height:12px"></div>
+        <h3>Contact</h3>
+        <p class="muted">Interested in collaborating or demoing this prototype? Reach out:</p>
+        <p style="margin:6px 0"><strong>Mrityunjay Chaursiya</strong><br><a href="mailto:kundanchaurasiya839@gmail.com" style="color:#ffeecd; text-decoration:none">kundanchaurasiya839@gmail.com</a></p>
+      </div>
+    </aside>
+
+    <!-- Footer -->
+    <div class="post-footer" aria-hidden="false">
+      <div class="tags">
+        <div class="tag-pill">AI</div>
+        <div class="tag-pill">IoT</div>
+        <div class="tag-pill">Water Management</div>
+        <div class="tag-pill">Genkit</div>
+        <div class="tag-pill">Next.js</div>
+      </div>
+      <div class="muted">© <span id="year"></span> Mrityunjay Chaursiya</div>
+    </div>
+  </main>
+
+  <script>
+    // Small JS utilities:
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Download as PDF (print). This will open the print dialog where users can
+    // choose "Save as PDF". It's a simple and reliable approach for blog posts.
+    document.getElementById('downloadBtn').addEventListener('click', function(){
+      window.print();
+    });
+
+    // Smoothly animate focus to article on load (for accessibility)
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        const title = document.getElementById('post-title');
+        if (title) title.setAttribute('tabindex', '-1');
+      }, 250);
+    });
+  </script>
+</body>
+</html>
